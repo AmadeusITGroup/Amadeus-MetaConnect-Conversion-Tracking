@@ -1,23 +1,10 @@
- // Copyright 2019 Amadeus IT Group SA
-
-// Licensed under the Apache License, Version 2.0 (the "License");
-// you may not use this file except in compliance with the License.
-// You may obtain a copy of the License at
-
-//     https://www.apache.org/licenses/LICENSE-2.0
-
-// Unless required by applicable law or agreed to in writing, software
-// distributed under the License is distributed on an "AS IS" BASIS,
-// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-// See the License for the specific language governing permissions and
-// limitations under the License.
-
 ___TERMS_OF_SERVICE___
 
 By creating or modifying this file you agree to Google Tag Manager's Community
 Template Gallery Developer Terms of Service available at
 https://developers.google.com/tag-manager/gallery-tos (or such other URL as
 Google may provide), as modified from time to time.
+
 
 ___INFO___
 
@@ -124,7 +111,7 @@ const pnr = data.pnr;
 const tansel_cookie = getCookieValues('mc_tansel', false);
 const hid_cookie = getCookieValues('mc_hid', false);
 
-let url = "https://track.connect.travelaudience.com/dlv/booking.gif?code=" + encodeUriComponent(merchantCode) + "&amount=" + encodeUriComponent(amount) + "&currency=" + encodeUriComponent(currency) + "&pnr=" + encodeUriComponent(pnr);
+let url = "https://static.metaconnect.saas.amadeus.com/static/js/tracker/parse_booking.html#code=" + encodeUriComponent(merchantCode) + "&amount=" + encodeUriComponent(amount) + "&currency=" + encodeUriComponent(currency) + "&pnr=" + encodeUriComponent(pnr);
 if (!!tansel_cookie && tansel_cookie != "") {
   url = url + "&tansel=" + tansel_cookie;
 }
@@ -154,6 +141,9 @@ ___WEB_PERMISSIONS___
         }
       ]
     },
+    "clientAnnotations": {
+      "isEditedByUser": true
+    },
     "isRequired": true
   },
   {
@@ -177,7 +167,7 @@ ___WEB_PERMISSIONS___
             "listItem": [
               {
                 "type": 1,
-                "string": "https://track.connect.travelaudience.com/dlv/booking.gif?*"
+                "string": "https://static.metaconnect.saas.amadeus.com/static/js/tracker/parse_booking.html*"
               }
             ]
           }
@@ -256,7 +246,7 @@ scenarios:
 
     // Verify that the URL was correctly fired
     assertApi('sendPixel').wasCalled();
-    assertThat(triggerUrl).isEqualTo('https://track.connect.travelaudience.com/dlv/booking.gif?code=7X&amount=543.21&currency=GBP&pnr=FEDBCA');
+    assertThat(triggerUrl).isEqualTo('https://static.metaconnect.saas.amadeus.com/static/js/tracker/parse_booking.html#code=7X&amount=543.21&currency=GBP&pnr=FEDBCA');
 - name: Security checks
   code: |-
     var triggerUrl;
@@ -281,7 +271,7 @@ scenarios:
 
     // Verify that the URL was correctly fired
     assertApi('sendPixel').wasCalled();
-    assertThat(triggerUrl).isEqualTo('https://track.connect.travelaudience.com/dlv/booking.gif?code=8%26X&amount=543%3D21&currency=A%3FB&pnr=a%26d%3Df');
+    assertThat(triggerUrl).isEqualTo('https://static.metaconnect.saas.amadeus.com/static/js/tracker/parse_booking.html#code=8%26X&amount=543%3D21&currency=A%3FB&pnr=a%26d%3Df');
 - name: Cookie test
   code: "var triggerUrl;\n\nmock('sendPixel', function(url, onSuccess, onFailure)\
     \ {\n  triggerUrl = url;\n  if (onSuccess != null) {\n    onSuccess();\n  }\n\
@@ -291,7 +281,7 @@ scenarios:
     \ the template's code.\nrunCode({\n  merchantCode: '8X',\n  currency: 'USD',\n\
     \  amount: '563.21',\n  pnr: 'ABCDEF'\n});\n\n// Verify that the tag finished\
     \ successfully.\nassertApi('gtmOnSuccess').wasCalled();\n\n// Verify that the\
-    \ URL was correctly fired\nassertApi('sendPixel').wasCalled();\nassertThat(triggerUrl).isEqualTo('https://track.connect.travelaudience.com/dlv/booking.gif?code=8X&amount=563.21&currency=USD&pnr=ABCDEF&tansel=TEST_TANSEL&hid=TEST_HID');"
+    \ URL was correctly fired\nassertApi('sendPixel').wasCalled();\nassertThat(triggerUrl).isEqualTo('https://static.metaconnect.saas.amadeus.com/static/js/tracker/parse_booking.html#code=8X&amount=563.21&currency=USD&pnr=ABCDEF&tansel=TEST_TANSEL&hid=TEST_HID');"
 - name: Accept numbers
   code: |-
     var triggerUrl;
@@ -316,9 +306,11 @@ scenarios:
 
     // Verify that the URL was correctly fired
     assertApi('sendPixel').wasCalled();
-    assertThat(triggerUrl).isEqualTo('https://track.connect.travelaudience.com/dlv/booking.gif?code=6X&amount=324768&currency=ISK&pnr=ABCDEF');
+    assertThat(triggerUrl).isEqualTo('https://static.metaconnect.saas.amadeus.com/static/js/tracker/parse_booking.html#code=6X&amount=324768&currency=ISK&pnr=ABCDEF');
 
 
 ___NOTES___
 
-Created on 4/29/2020, 12:05:46 PM
+Created on 05/21/2025, 04:48:12 PM
+
+
